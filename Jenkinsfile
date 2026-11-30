@@ -62,6 +62,15 @@ pipeline {
             }
         }
 
+        stage('Create .env file') {
+         steps {
+             sh '''
+                 echo "BASE_URL=https://en.wikipedia.org" > .env
+                 echo "OTRA_VARIABLE=valor" >> .env
+             '''
+         }
+     }
+
         stage('Install Dependencies') {
             steps {
                 sh 'npm ci'
