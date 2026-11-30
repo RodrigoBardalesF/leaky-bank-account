@@ -8,7 +8,7 @@ dotenv.config();
 const isCI = !!process.env.CI;
 const targetBrowser = process.env.BROWSER || 'chromium';
 
-const allProjects = [
+const projects = [
   {
     name: 'chromium',
     use: { ...devices['Desktop Chrome'] },
@@ -56,5 +56,5 @@ export default defineConfig({
     acceptDownloads: true,
   },
 
-  projects: targetBrowser === 'all' ? allProjects : allProjects.filter(p => p.name === targetBrowser),
+  projects: targetBrowser === 'all' ? projects : projects.filter(p => p.name === targetBrowser),
 });
