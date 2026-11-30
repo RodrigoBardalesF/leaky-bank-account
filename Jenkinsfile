@@ -10,7 +10,7 @@ pipeline {
     }
 
     environment {
-        PATH = "/usr/local/bin/docker"
+        PATH+DOCKER = "/usr/local/bin/docker"
         CONTAINER_NAME = 'the-internet'
         DOCKER_IMAGE = 'gprestes/the-internet'
         APP_PORT = '5000'
