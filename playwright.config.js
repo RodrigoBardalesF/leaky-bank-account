@@ -53,7 +53,7 @@ export default defineConfig({
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
 
-    baseURL: process.env.BASE_URL || 'https://www.wikipedia.org/',
+    baseURL: process.env.BASE_URL || 'http://localhost:5000',
     acceptDownloads: true,
   },
 
