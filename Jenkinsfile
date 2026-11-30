@@ -10,6 +10,7 @@ pipeline {
     }
 
     environment {
+        PATH = "/usr/local/bin/docker"
         CONTAINER_NAME = 'the-internet'
         DOCKER_IMAGE = 'gprestes/the-internet'
         APP_PORT = '5000'
@@ -18,13 +19,7 @@ pipeline {
     }
 
     stages {
-        stage('Preparation / SCM') {
-            steps {
-                echo 'Cloning repository...'
-                checkout scm
-            }
-        }
-
+        
         stage('Cleanup') {
             steps {
                 echo 'Cleaning up existing containers...'
