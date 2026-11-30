@@ -13,7 +13,7 @@ pipeline {
         PATH = "/usr/local/bin:${env.PATH}"
         CONTAINER_NAME = 'the-internet'
         DOCKER_IMAGE = 'gprestes/the-internet'
-        APP_PORT = '5000'
+        APP_PORT = '5001'
         BASE_URL = "http://localhost:${APP_PORT}"
         CI = 'true'
     }
