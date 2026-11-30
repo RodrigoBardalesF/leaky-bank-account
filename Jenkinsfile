@@ -65,7 +65,7 @@ pipeline {
         stage('Create .env file') {
          steps {
              sh '''
-                 echo "BASE_URL=https://en.wikipedia.org" > .env
+                 echo "BASE_URL=http://localhost:${APP_PORT}" > .env
                  echo "OTRA_VARIABLE=valor" >> .env
              '''
          }
