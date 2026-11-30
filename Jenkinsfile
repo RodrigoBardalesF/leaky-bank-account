@@ -11,7 +11,7 @@ pipeline {
 
     environment {
         PATH = "/usr/local/bin:${env.PATH}"
-        BASE_URL = "https://en.wikipedia.org"
+        BASE_URL = "https://www.wikipedia.org"
         CI = 'true'
     }
 
@@ -32,19 +32,25 @@ pipeline {
 
         stage('Force .env Configuration') {
             steps {
-                echo 'Forcing .env to point to Wikipedia...'
+                echo 'Forcing .env file creation for dotenvx...'
                 sh '''
-                    echo "BASE_URL=https://en.wikipedia.org" > .env
-                    echo "=== El archivo .env ahora contiene: ==="
+                    # Eliminamos cualquier .env previo corrupto o vacío
+                    rm -f .env
+                    
+                    # Creamos el .env con la variable exacta
+                    echo "BASE_URL=https://www.wikipedia.org" > .env
+                    
+                    # Verificamos en el log de Jenkins que el archivo tenga contenido
+                    echo "=== CONTENIDO DEL ARCHIVO .ENV ==="
                     cat .env
-                    echo "======================================="
+                    echo "=================================="
                 '''
             }
         }
 
         stage('Test Execution') {
             steps {
-                echo "Running tests against Wikipedia..."
+                echo "Running tests against ${BASE_URL}..."
                 sh "npx playwright test --project=${BROWSER}"
             }
         }
@@ -58,7 +64,7 @@ pipeline {
             echo '✅ All tests passed!'
         }
         failure {
-            echo '❌ Some tests failed'
+            echo '❌ Some tests failed.'
         }
     }
 }
