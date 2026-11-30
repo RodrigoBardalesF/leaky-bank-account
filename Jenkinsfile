@@ -10,7 +10,7 @@ pipeline {
     }
 
     environment {
-        PATH = "/usr/local/bin:${env.PATH}"        
+        PATH = "/usr/local/bin:${env.PATH}"
         BASE_URL = "https://en.wikipedia.org"
         CI = 'true'
     }
@@ -30,9 +30,21 @@ pipeline {
             }
         }
 
+        stage('Force .env Configuration') {
+            steps {
+                echo 'Forcing .env to point to Wikipedia...'
+                sh '''
+                    echo "BASE_URL=https://en.wikipedia.org" > .env
+                    echo "=== El archivo .env ahora contiene: ==="
+                    cat .env
+                    echo "======================================="
+                '''
+            }
+        }
+
         stage('Test Execution') {
             steps {
-                echo "Running tests against ${BASE_URL}..."
+                echo "Running tests against Wikipedia..."
                 sh "npx playwright test --project=${BROWSER}"
             }
         }
