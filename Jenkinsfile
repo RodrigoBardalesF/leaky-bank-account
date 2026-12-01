@@ -34,14 +34,9 @@ pipeline {
             steps {
                 echo 'Forcing .env file creation for dotenvx...'
                 sh '''
-                    # Eliminamos cualquier .env previo corrupto o vacío
-                    rm -f .env
-                    
-                    # Creamos el .env con la variable exacta
                     echo "BASE_URL=https://www.wikipedia.org" > .env
                     
-                    # Verificamos en el log de Jenkins que el archivo tenga contenido
-                    echo "=== CONTENIDO DEL ARCHIVO .ENV ==="
+                    echo "=== CONTENT .ENV FILE ==="
                     cat .env
                     echo "=================================="
                 '''
