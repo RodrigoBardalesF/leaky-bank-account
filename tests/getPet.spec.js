@@ -14,7 +14,7 @@ test('Test Case 2 - Get a Pet by ID', async ({ request, createdPetIds }) => {
   
     expect(response.status()).toBe(200)
   
-    const createdPet = await response.json()
+    const createdPet = new Pet(await response.json())
     createdPetIds.push(createdPet)
 
     const getResponse = await request.get(`${baseURL}${Endpoints.petById(createdPet.id)}`)

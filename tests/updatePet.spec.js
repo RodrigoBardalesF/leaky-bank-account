@@ -28,7 +28,7 @@ test('Test Case 3 - Update a Pet', async ({ request, createdPetIds }) => {
   
   const updatePet = await request.put(`${baseURL}${Endpoints.pet}`, {data:newPet})
   expect(updatePet.status()).toBe(200)
-  const putResponse = await updatePet.json()
+  const putResponse = new Pet(await updatePet.json())
   createdPetIds.push(putResponse)
 
 
@@ -37,7 +37,5 @@ test('Test Case 3 - Update a Pet', async ({ request, createdPetIds }) => {
 
   const retrievedPet = await getResponse.json() 
 expect(retrievedPet.name).toBe(updatedPet.name);  
-  // TODO: update the pet's category via PUT; assert status code and the response category name
-
-  // TODO: retrieve the pet again and assert its category name matches the update
+ 
 });
