@@ -35,3 +35,9 @@ export class Pet {
     this.status = status;
   }
 }
+
+export class BearerAuth {
+  constructor({ token = null}) {
+    this.token = token;
+  }
+}
