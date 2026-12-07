@@ -1,4 +1,5 @@
 // @ts-check
+import { baseURL, Endpoints, Headers } from './constants';
 import { test, expect } from './fixtures';
 import { Pet } from './models';
 
@@ -8,9 +9,14 @@ test('Test Case 1 - Create a Pet', async ({ request, createdPetIds }) => {
     status: 'available',
   });
 
-  // TODO: send the create-pet request; assert status code, content type, and the Access-Control-Allow-Methods header
+  const response = await request.post(`${baseURL}${Endpoints.pet}`, {data:newPet})
 
-  // TODO: extract the created pet's id and push it to createdPetIds for teardown
+  expect(response.status()).toBe(200)
+  expect(response.headers()['content-type']).toContain('application/json')
+  expect(response.headers()[Headers.allowMethods.toLowerCase()]).toContain('DELETE')
 
-  // TODO: assert the created pet's name matches
+  const createdPet = await response.json()
+  createdPetIds.push(createdPet)
+
+  expect(createdPet.name).toBe(newPet.name)
 });

@@ -1,16 +1,26 @@
 // @ts-check
 import { test, expect } from './fixtures';
 import { Pet } from './models';
+import { baseURL, Endpoints } from './constants';
 
 test('Test Case 2 - Get a Pet by ID', async ({ request, createdPetIds }) => {
   const newPet = new Pet({
+    id: Date.now(),
     name: `pet-${crypto.randomUUID()}`,
     status: 'available',
   });
 
-  // TODO: create the pet; assert status code and push its id to createdPetIds for teardown
+    const response = await request.post(`${baseURL}${Endpoints.pet}`, {data:newPet})
+  
+    expect(response.status()).toBe(200)
+  
+    const createdPet = await response.json()
+    createdPetIds.push(createdPet)
 
-  // TODO: retrieve the pet by id and assert status code
+    const getResponse = await request.get(`${baseURL}${Endpoints.petById(createdPet.id)}`)
+    expect(getResponse.status()).toBe(200)
 
-  // TODO: assert the retrieved pet's name matches the created pet's name
+    const retrievedPet = await getResponse.json() 
+    expect(retrievedPet.name).toBe(newPet.name)
+
 });
