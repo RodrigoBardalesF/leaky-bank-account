@@ -50,7 +50,7 @@ pipeline {
             steps {
                 echo "Running Cucumber tests against ${BASE_URL} on ${BROWSER}..."
                 // ✅ Cucumber no usa --project. Le pasamos la variable de entorno para que tu framework la lea
-                sh "BROWSER=${BROWSER} npx cucumber-js"
+                sh "npx cucumber-js"
             }
         }
     }
