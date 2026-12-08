@@ -48,11 +48,11 @@ export default defineConfig({
   ],
 
   use: {
-    headless: isCI ? true : (process.env.HEADLESS !== 'false'),
+    headless: false,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
 
-    baseURL: process.env.BASE_URL || 'https://www.timeanddate.com/',
+    baseURL: process.env.BASE_URL || 'https://practice-automation.com/click-events/',
     acceptDownloads: true,
   },
 
